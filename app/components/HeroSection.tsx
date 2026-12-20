@@ -122,9 +122,11 @@ export default function HeroSection() {
               fill
               priority={index === 0}
               sizes="100vw"
-              className={`block dark:hidden object-cover object-top ${
-                isActive ? "animate-hero-image" : ""
-              }`}
+              className={`block dark:hidden object-cover ${
+                slide.contentAlign === "right"
+                  ? "object-[28%_top] md:object-top"
+                  : "object-[72%_top] md:object-top"
+              } ${isActive ? "animate-hero-image" : ""}`}
             />
             {/* Dark Mode Image */}
             <Image
@@ -133,13 +135,16 @@ export default function HeroSection() {
               fill
               priority={index === 0}
               sizes="100vw"
-              className={`hidden dark:block object-cover object-top ${
-                isActive ? "animate-hero-image" : ""
-              }`}
+              className={`hidden dark:block object-cover ${
+                slide.contentAlign === "right"
+                  ? "object-[28%_top] md:object-top"
+                  : "object-[72%_top] md:object-top"
+              } ${isActive ? "animate-hero-image" : ""}`}
             />
             {/* Adaptive Light-Blue Ice-Mist / Dark Twilight Scrim */}
             <div className="absolute inset-0 bg-gradient-to-br from-[#DCEAF7]/40 via-[#EAF2FA]/20 to-[#1E3A8A]/10 dark:from-[#0B1120]/45 dark:via-[#0F172A]/25 dark:to-[#0B1120]/70" />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#F6FAFE]/80 via-[#F6FAFE]/35 to-transparent dark:from-[#0B1120]/75 dark:via-[#0B1120]/30 md:hidden" />
+            {/* Mobile Bottom-Up Scrim for clean text legibility over statue base */}
+            <div className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-[#F6FAFE] via-[#F6FAFE]/85 to-transparent dark:from-[#0B1120] dark:via-[#0B1120]/80 md:hidden" />
           </div>
         );
       })}
@@ -154,7 +159,7 @@ export default function HeroSection() {
       <HeroHeader />
 
       {/* Main Hero Content Container with safe top clearance below sticky header */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 items-start md:items-center px-6 sm:px-10 lg:px-16 pt-10 pb-20 md:pt-14 md:pb-16">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 items-end md:items-center px-6 sm:px-10 lg:px-16 pt-8 pb-24 md:pt-14 md:pb-16">
         <div
           className={`w-full flex ${
             activeSlide.contentAlign === "right"
@@ -218,12 +223,12 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* Left / Right Edge Slider Controls (inset side padding, no dots) */}
+      {/* Left / Right Edge Slider Controls (bottom corners on mobile, centered edges on desktop) */}
       <button
         type="button"
         onClick={handlePrev}
         aria-label="Previous slide"
-        className="group absolute left-5 md:left-10 top-1/2 z-30 -translate-y-1/2 flex items-center gap-2.5 rounded-full border border-white/25 bg-[#0B1120]/45 py-2 pl-2.5 pr-4 text-xs sm:text-sm font-medium text-white backdrop-blur-md transition-all duration-200 hover:border-[#60A5FA] hover:bg-[#1E3A8A]/80 cursor-pointer select-none"
+        className="group absolute left-6 bottom-5 md:bottom-auto md:left-10 md:top-1/2 z-30 md:-translate-y-1/2 flex items-center gap-2 rounded-full border border-white/25 bg-[#0B1120]/60 py-1.5 pl-2 pr-3.5 md:py-2 md:pl-2.5 md:pr-4 text-xs sm:text-sm font-medium text-white backdrop-blur-md transition-all duration-200 hover:border-[#60A5FA] hover:bg-[#1E3A8A]/80 cursor-pointer select-none"
       >
         <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 transition-transform duration-200 group-hover:-translate-x-0.5 group-hover:bg-[#3B82F6]">
           <svg
@@ -248,7 +253,7 @@ export default function HeroSection() {
         type="button"
         onClick={handleNext}
         aria-label="Next slide"
-        className="group absolute right-5 md:right-10 top-1/2 z-30 -translate-y-1/2 flex items-center gap-2.5 rounded-full border border-white/25 bg-[#0B1120]/45 py-2 pl-4 pr-2.5 text-xs sm:text-sm font-medium text-white backdrop-blur-md transition-all duration-200 hover:border-[#60A5FA] hover:bg-[#1E3A8A]/80 cursor-pointer select-none"
+        className="group absolute right-6 bottom-5 md:bottom-auto md:right-10 md:top-1/2 z-30 md:-translate-y-1/2 flex items-center gap-2 rounded-full border border-white/25 bg-[#0B1120]/60 py-1.5 pl-3.5 pr-2 md:py-2 md:pl-4 md:pr-2.5 text-xs sm:text-sm font-medium text-white backdrop-blur-md transition-all duration-200 hover:border-[#60A5FA] hover:bg-[#1E3A8A]/80 cursor-pointer select-none"
       >
         <span>Next</span>
         <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:bg-[#3B82F6]">
